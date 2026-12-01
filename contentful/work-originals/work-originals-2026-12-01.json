@@ -1,0 +1,148 @@
+{
+  "_note": "Snapshot of all 'work' entries in Contentful (space fzxtjki1besl, env master) taken 2026-12-01, before copy rewrite. 'version' is the sys.version at snapshot time.",
+  "entries": [
+    {
+      "id": "4gBBAlkc1779380LxSfoxW",
+      "version": 129,
+      "title": "Compass",
+      "slug": "compass",
+      "publishDate": "2020-02-04T00:00-07:00",
+      "heroImage": "2q1URAuApTllWeIJhHcsEH",
+      "tags": [],
+      "metaDescription": null,
+      "body": "A historical health data viewer I worked on with colleagues at Hart. I worked on building the front-end of the web app by leveraging our internal design system's components."
+    },
+    {
+      "id": "BgyLxd7zVZCVcwJ9BoPTn",
+      "version": 141,
+      "title": "Hart.com",
+      "slug": "hart-com",
+      "publishDate": "2018-10-09T00:00-07:00",
+      "heroImage": "6At3UedgUIzvZLVBR5QeEd",
+      "tags": [],
+      "metaDescription": null,
+      "body": "Hart's website refresh where I built out the front-end while working alongside another developer and designer. The site was static and built with Gatsby, Prismic, and styled and themed with styled-components. "
+    },
+    {
+      "id": "1Sw6ppJAqgDafiSC9ZcW83",
+      "version": 145,
+      "title": "Edgilife Insights",
+      "slug": "edgilife-insights",
+      "publishDate": "2018-01-16T00:00-07:00",
+      "heroImage": "4a7VKPfli2NiNs63kvn4Bk",
+      "tags": [],
+      "metaDescription": null,
+      "body": "Edgilife Insights (SN Insights after being acquired by Snack Nation) is a product insights dashboard for brands. I worked on this with colleagues while working at Love With Food and focused on the front-end of the project."
+    },
+    {
+      "id": "A0NacRbG3petOFbIRJZFJ",
+      "version": 98,
+      "title": "Shay Designs v3",
+      "slug": "shay-designs-v3",
+      "publishDate": "2017-09-13T00:00-06:00",
+      "heroImage": "6hYiFxrwuLW055Kdg60ETL",
+      "tags": ["3B1918qVk7GxZMc0GDFLvL", "1n17axpPdFieP196nvN6Ui"],
+      "metaDescription": "Shay Designs v3",
+      "body": "Rebuilt my mother's jewelry ecommerce store in Shopify. Moved away from Wordpress to save on costs and development time. "
+    },
+    {
+      "id": "UVDCTJztKQImk3JLHDXSc",
+      "version": 78,
+      "title": "Love With Food",
+      "slug": "love-with-food",
+      "publishDate": "2017-09-07T00:00-07:00",
+      "heroImage": "3IEoIXOHzxKZzsZSvSxyVr",
+      "tags": ["3B1918qVk7GxZMc0GDFLvL"],
+      "metaDescription": null,
+      "body": "From late 2016 to early 2018 I worked on new site features, bug fixes, and an internal style-guide while I worked in-house for Love With Food."
+    },
+    {
+      "id": "3TQiZk2IHrtffDn993qcbV",
+      "version": 261,
+      "title": "Revolve Clothing",
+      "slug": "revolve-clothing",
+      "publishDate": "2016-09-15T00:00-07:00",
+      "heroImage": "wQRY6BRHI8dOi6ixYZ3pW",
+      "tags": ["3B1918qVk7GxZMc0GDFLvL"],
+      "metaDescription": "Revolve Clothing Ecommerce",
+      "body": "From 2015-2016 I worked on new site features, bug fixes, and landing pages in-house for Revolve Clothing. A majority of my time was spent auditing accessiblity of the site while planning, developing, and launching a new component styleguide alongside that would serve as the starting point for rebuilding existing features on the site to address accessiblity concerns."
+    },
+    {
+      "id": "5PUcMXwSweyjR7uMfSWewo",
+      "version": 100,
+      "title": "Shay Designs v2",
+      "slug": "shay-designs-v2",
+      "publishDate": "2016-06-08T00:00-07:00",
+      "heroImage": "6yraD0lDBYEKsURo1Q958S",
+      "tags": [],
+      "metaDescription": null,
+      "body": "Second version of my mom's jewelry ecommerce site that was built with Wordpress and WooCommerce using the Stripe's payment gateway for checkout."
+    },
+    {
+      "id": "yMJBGcI3ANokqw05BQDRw",
+      "version": 113,
+      "title": "COBB Tuning",
+      "slug": "cobb-tuning",
+      "publishDate": "2016-03-01T00:00-08:00",
+      "heroImage": "26jb0FF6eV8YhFoirgBlin",
+      "tags": ["1aY0DBtoF8Qk4EYlqro8od", "3B1918qVk7GxZMc0GDFLvL"],
+      "metaDescription": null,
+      "body": "Ecommerce site built with Wordpress and Magento. This site rebuild was done with colleagues while I was working at a small agency. I focused entirely on the front-end."
+    },
+    {
+      "id": "2MXag7idtqKb59Nb9YoIU4",
+      "version": 139,
+      "title": "Fung Consulting",
+      "slug": "fung-consulting",
+      "publishDate": "2015-03-05T00:00-07:00",
+      "heroImage": "6PJ0TP18pHJ6cRzDcbGFwF",
+      "tags": ["3B1918qVk7GxZMc0GDFLvL", "1aY0DBtoF8Qk4EYlqro8od"],
+      "metaDescription": "Fung Consulting Wordpress website",
+      "body": "Simple multilingual Wordpress brochure website that never went live. This was a freelance project I worked on with a local designer where I focused on Wordpress and front-end development."
+    },
+    {
+      "id": "4ARck0HBauiwFYbx78Y7ej",
+      "version": 100,
+      "title": "Edge",
+      "slug": "edge",
+      "publishDate": "2014-12-10T00:00-07:00",
+      "heroImage": "3bKa0mfj2uSUG7ruMHdVbl",
+      "tags": ["1aY0DBtoF8Qk4EYlqro8od", "3B1918qVk7GxZMc0GDFLvL"],
+      "metaDescription": "Edge Wordpress website",
+      "body": "Ecommerce site built with Wordpress and Magento where my focus and role was leading the front-end of the project."
+    },
+    {
+      "id": "619SxMd5k10M2gPYBYk4nx",
+      "version": 93,
+      "title": "Globe Strange Rumblings",
+      "slug": "globe",
+      "publishDate": "2014-07-15T00:00-07:00",
+      "heroImage": "523NG4NeaYx0eou3ySPijV",
+      "tags": [],
+      "metaDescription": null,
+      "body": "Globe Strange Rumblings landing page that was built on Wordpress to easily allow admins to add events to the front page."
+    },
+    {
+      "id": "6okacexZ0yBYhoLBa8kbZO",
+      "version": 95,
+      "title": "Teaching Kids Programming",
+      "slug": "teaching-kids-programming",
+      "publishDate": "2014-03-13T00:00-07:00",
+      "heroImage": "xmWAw6NWiCSS13elIvdNH",
+      "tags": ["1aY0DBtoF8Qk4EYlqro8od"],
+      "metaDescription": null,
+      "body": "My first freelance project I worked on with a local designer where I focused completely on Wordpress and front-end development."
+    },
+    {
+      "id": "1DuyeZzo0kmcKwiQCYgcKY",
+      "version": 163,
+      "title": "Arbor Collective",
+      "slug": "arbor-collective",
+      "publishDate": "2014-03-12T00:00-07:00",
+      "heroImage": "2GEOnkMzWUqiSEMMc6EuC2",
+      "tags": ["3B1918qVk7GxZMc0GDFLvL", "1aY0DBtoF8Qk4EYlqro8od"],
+      "metaDescription": null,
+      "body": "Ecommerce site built with Wordpress and Magento. Worked on with peers while working at a small agency.\n"
+    }
+  ]
+}
