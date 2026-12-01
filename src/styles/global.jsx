@@ -1,6 +1,7 @@
 import { React } from 'react'
 import { Global, css } from '@emotion/core'
-import { darken, lighten, normalize, rem } from 'polished'
+import { normalize, rem } from 'polished'
+import { colorVars } from './theme'
 
 const GlobalStyle = () => (
   <Global
@@ -8,8 +9,12 @@ const GlobalStyle = () => (
       ${normalize()}
       /** Root fonts added to inline fonts.css file to prevent excessive FOUT  know to be an issue wit styled-components */
       :root {
-        color: ${theme.colors.text};
+        ${colorVars('light')}
         line-height: 1.5;
+      }
+
+      body.dark-mode {
+        ${colorVars('dark')}
       }
 
       * {
@@ -44,6 +49,7 @@ const GlobalStyle = () => (
 
       body {
         box-sizing: border-box !important;
+        color: ${theme.colors.text};
         background-color: ${theme.colors.background};
         -moz-osx-font-smoothing: initial;
         font-size: 115%;
@@ -56,17 +62,14 @@ const GlobalStyle = () => (
           text-decoration: underline;
           text-decoration-style: solid;
           text-underline-offset: ${theme.space.xs};
-          text-decoration-color: ${lighten(0.2, theme.colors.secondary)};
+          text-decoration-color: ${theme.colors.secondaryLight};
           text-decoration-thickness: ${rem(2)};
         }
 
         &:hover,
         &:focus {
-          color: ${darken(0.09, theme.colors.secondary)};
-          text-decoration-color: ${darken(
-            0.09,
-            lighten(0.2, theme.colors.secondary)
-          )};
+          color: ${theme.colors.secondaryHover};
+          text-decoration-color: ${theme.colors.secondaryLightHover};
         }
       }
 

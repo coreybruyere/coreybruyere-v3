@@ -28,9 +28,9 @@ const ScrollGradient = ({ gradientFill, width, height, rotate, ...rest }) => {
     >
       <defs>
         <linearGradient id={uid} gradientTransform={`rotate(${rotate})`}>
-          <stop offset="0%" stopColor={gradientFill} stopOpacity="0" />
-          <stop offset="50%" stopColor={gradientFill} stopOpacity="0.5" />
-          <stop offset="100%" stopColor={gradientFill} stopOpacity="1.0" />
+          <stop offset="0%" style={{ stopColor: gradientFill }} stopOpacity="0" />
+          <stop offset="50%" style={{ stopColor: gradientFill }} stopOpacity="0.5" />
+          <stop offset="100%" style={{ stopColor: gradientFill }} stopOpacity="1.0" />
         </linearGradient>
       </defs>
       <Rect gradientId={uid} width={width} height={height} />

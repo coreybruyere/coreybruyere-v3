@@ -1,4 +1,4 @@
-import { rem, lighten } from 'polished'
+import { rem, lighten, darken, rgba } from 'polished'
 
 export const breakpoints = ['42em', '56em', '68em', '80em', '125em'] // 672, 896, 1088, 1280, 2000
 
@@ -62,8 +62,43 @@ export const darkColors = {
   shadow: '#515554', // Dark Gray
 }
 
-// Light and dark theme colors are merged in theme-context.jsx
+// Colors that components previously derived at runtime with polished.
+// They are precomputed per mode so they can live in CSS custom properties.
+const withDerived = c => ({
+  ...c,
+  secondaryLight: lighten(0.2, c.secondary),
+  secondaryHover: darken(0.09, c.secondary),
+  secondaryLightHover: darken(0.09, lighten(0.2, c.secondary)),
+  secondaryTranslucent: rgba(c.secondary, 0.4),
+  primaryTranslucent: rgba(c.primary, 0.6),
+  shadowDark25: darken(0.25, c.shadow),
+  shadowDark30: darken(0.3, c.shadow),
+  shadowDark35: darken(0.35, c.shadow),
+})
+
+const toVarName = key =>
+  `--color-${key.replace(/[A-Z0-9]+/g, m => `-${m.toLowerCase()}`)}`
+
+const light = withDerived(lightColors)
+const dark = withDerived(darkColors)
+
+// CSS declarations for each mode, injected by GlobalStyle. The mode class on
+// <body> is set by an inline script in html.js before first paint, so the
+// correct palette applies immediately and there is no light-mode flash.
+export const colorVars = mode =>
+  Object.entries(mode === 'dark' ? dark : light)
+    .map(([key, value]) => `${toVarName(key)}: ${value};`)
+    .join('\n')
+
+// Theme colors resolve to CSS variables, so the theme object never changes
+// between light and dark mode.
+export const colors = Object.keys(light).reduce(
+  (acc, key) => ({ ...acc, [key]: `var(${toVarName(key)})` }),
+  {}
+)
+
 export const theme = {
+  colors,
   breakpoints,
   fontSizes,
   sizes,

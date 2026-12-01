@@ -1,7 +1,7 @@
 import { Box } from 'rebass'
 import styled from '@emotion/styled'
 import { css } from '@emotion/core'
-import { rem, darken } from 'polished'
+import { rem } from 'polished'
 
 const isHoverableStyle = props =>
   css`
@@ -13,7 +13,7 @@ const isHoverableStyle = props =>
       &:after,
       img {
         transform: scale(1.025);
-        box-shadow: 0px 6px 15px 0px ${darken(0.3, props.theme.colors.shadow)};
+        box-shadow: 0px 6px 15px 0px ${props.theme.colors.shadowDark30};
       }
     }
   `
@@ -34,7 +34,7 @@ const Card = styled(Box)`
     background-color: ${({ theme }) => theme.colors.card};
     border-radius: ${rem(2)};
     box-shadow: 0px 3px 12px 0px
-      ${({ theme }) => darken(0.25, theme.colors.shadow)};
+      ${({ theme }) => theme.colors.shadowDark25};
     ${'' /* box-shadow: 0 0 0 ${rem(1)} rgba(63, 63, 68, 0.05),
       0 ${rem(1)} ${rem(3)} 0 rgba(63, 63, 68, 0.15); */}
   }

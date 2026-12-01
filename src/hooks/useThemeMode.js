@@ -1,14 +1,14 @@
 import useDarkMode from 'use-dark-mode'
-import { theme, lightColors, darkColors } from '../styles/theme'
+import { theme } from '../styles/theme'
 
-const lightTheme = { ...theme, colors: { ...lightColors } }
-const darkTheme = { ...theme, colors: { ...darkColors } }
-
+// Colors are CSS variables switched by the `dark-mode` / `light-mode` class on
+// <body>, so the theme object is the same in both modes. use-dark-mode keeps
+// that class and localStorage in sync when the user toggles.
 export function useThemeMode() {
   const darkMode = useDarkMode()
 
   return {
-    theme: darkMode.value ? darkTheme : lightTheme,
+    theme,
     darkMode,
   }
 }

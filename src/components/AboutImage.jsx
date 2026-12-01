@@ -1,7 +1,6 @@
 import React, { forwardRef } from 'react'
 import { Box as Base } from 'rebass'
 import styled from '@emotion/styled'
-import { rgba, darken } from 'polished'
 
 const Wrap = styled(Base)`
     background: url('/images/about-me.jpg') no-repeat;
@@ -12,7 +11,7 @@ const Wrap = styled(Base)`
     overflow: hidden;
     border-top-left-radius: ${({ theme }) => theme.space.xs};
     border-bottom-left-radius: ${({ theme }) => theme.space.xs};
-    box-shadow: 0px 34px 21px -26px ${({ theme }) => darken(0.35, theme.colors.shadow)};
+    box-shadow: 0px 34px 21px -26px ${({ theme }) => theme.colors.shadowDark35};
 
     @media only screen and (min-width: ${({ theme }) => theme.breakpoints[3]}) {
       border-radius: ${({ theme }) => theme.space.xs};
@@ -30,12 +29,12 @@ const Wrap = styled(Base)`
     }
 
     &:before {
-      background-color: ${({ theme }) => rgba(theme.colors.secondary, 0.4)};
+      background-color: ${({ theme }) => theme.colors.secondaryTranslucent};
       mix-blend-mode: darken;
     }
 
     &:after {
-      background-color: ${({ theme }) => rgba(theme.colors.primary, 0.6)};
+      background-color: ${({ theme }) => theme.colors.primaryTranslucent};
       mix-blend-mode: lighten;
     }
 `

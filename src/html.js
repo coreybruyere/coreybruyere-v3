@@ -1,6 +1,29 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
+const noFlashScript = `
+(function() {
+  var storageKey = 'darkMode';
+  var classNameDark = 'dark-mode';
+  var classNameLight = 'light-mode';
+  function setClass(darkMode) {
+    document.body.classList.add(darkMode ? classNameDark : classNameLight);
+    document.body.classList.remove(darkMode ? classNameLight : classNameDark);
+  }
+  var preferDarkQuery = '(prefers-color-scheme: dark)';
+  var mql = window.matchMedia(preferDarkQuery);
+  var supportsColorSchemeQuery = mql.media === preferDarkQuery;
+  var stored = null;
+  try { stored = localStorage.getItem(storageKey); } catch (err) {}
+  if (stored !== null) {
+    try { setClass(JSON.parse(stored)); } catch (err) {}
+  } else if (supportsColorSchemeQuery) {
+    setClass(mql.matches);
+    try { localStorage.setItem(storageKey, mql.matches); } catch (err) {}
+  }
+})();
+`
+
 export default function HTML(props) {
   return (
     <html lang="en" {...props.htmlAttributes}>
@@ -15,6 +38,9 @@ export default function HTML(props) {
         {props.headComponents}
       </head>
       <body {...props.bodyAttributes}>
+        {/* Set the color mode class before first paint to avoid a light-mode
+            flash. Mirrors use-dark-mode's noflash.js. */}
+        <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
         {props.preBodyComponents}
         <div
           key={`body`}
