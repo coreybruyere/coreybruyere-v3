@@ -1,0 +1,45 @@
+---
+import { site } from '../lib/site'
+---
+
+<footer class="footer">
+  <a class="archive-link" href="/archive/">Previous versions</a>
+  <small>© Copyright {new Date().getFullYear()} {site.title}</small>
+  <a class="logo" aria-label="Site logo" href="/">
+    <svg viewBox="0 0 25 25" aria-hidden="true">
+      <path d="M22.624 0H2.377C1.047 0 0 1.046 0 2.376v20.152c0 1.33 1.047 2.376 2.377 2.376H22.53c1.33 0 2.375-1.046 2.375-2.376V2.376C25 1.046 23.860 0 22.625 0zM2.186 13.498v-1.616l9.886-4.278-.665 2.376-6.370 2.662 5.134 1.900-.474 1.807-7.510-2.853zm20.628.760l-10.836 4.754H9.792L13.310 5.894h2.185l-2.852 10.740 7.224-3.040-5.133-1.902.475-1.806 7.508 2.947v1.426z" />
+    </svg>
+  </a>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: var(--max-width);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .archive-link {
+    margin-right: auto;
+    font-size: var(--font-1);
+  }
+
+  .logo {
+    display: block;
+    width: 2.5rem;
+  }
+
+  .logo svg {
+    display: block;
+    fill: currentColor;
+  }
+
+  @media (min-width: 56em) {
+    .footer {
+      padding: var(--space-3);
+    }
+  }
+</style>

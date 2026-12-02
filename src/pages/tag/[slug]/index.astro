@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../../layouts/Layout.astro'
+import PageTitle from '../../../components/PageTitle.astro'
+import PostCard from '../../../components/PostCard.astro'
+import { getPosts } from '../../../lib/content'
+
+export async function getStaticPaths() {
+  const [tags, posts] = await Promise.all([getCollection('tags'), getPosts()])
+  return tags
+    .map(tag => ({
+      params: { slug: tag.id },
+      props: { tag, posts: posts.filter(post => post.data.tags.some(t => t.id === tag.id)) },
+    }))
+    .filter(({ props }) => props.posts.length > 0)
+}
+
+const { tag, posts } = Astro.props
+---
+
+<Layout title={`Tag: ${tag.data.title}`}>
+  <div class="container">
+    <div>
+      <PageTitle small>{posts.length} Posts Tagged: &ldquo;{tag.data.title}&rdquo;</PageTitle>
+      <ul class="post-list">
+        {posts.map(post => <PostCard post={post} excerptLength={80} />)}
+      </ul>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .post-list {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    margin: 0 auto;
+    padding: 0;
+  }
+</style>

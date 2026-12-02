@@ -1,0 +1,143 @@
+---
+import { nav } from '../lib/site'
+
+const path = Astro.url.pathname
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href))
+---
+
+<header class="header">
+  <div class="column">
+    <nav aria-label="Primary">
+      <ul class="bare-list links">
+        {
+          nav.map(({ href, text }) => (
+            <li>
+              <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                {isActive(href) && (
+                  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true">
+                    <path d="M19.354 10.146l-6-6a.5.5 0 00-.707.707l5.146 5.146H1.5a.5.5 0 000 1h16.293l-5.146 5.146a.5.5 0 00.708.707l6-6a.5.5 0 000-.707z" />
+                  </svg>
+                )}
+                {text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+      <span class="visually-hidden" data-theme-label>switch to dark mode</span>
+      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true">
+        <path d="M10.25 20c-2.738 0-5.312-1.066-7.248-3.002S0 12.488 0 9.75c0-2.251.723-4.375 2.09-6.143a10.237 10.237 0 012.331-2.194A10.417 10.417 0 017.359.021a.5.5 0 01.587.708c-.645 1.257-.945 2.455-.945 3.772 0 4.687 3.813 8.5 8.5 8.5 1.317 0 2.515-.3 3.772-.945a.5.5 0 01.708.587 10.445 10.445 0 01-1.392 2.938 10.237 10.237 0 01-2.194 2.331 9.955 9.955 0 01-6.143 2.09zM6.57 1.365C3.196 2.810 1 6.054 1 9.75 1 14.850 5.15 19 10.25 19c3.696 0 6.940-2.197 8.385-5.570A8.833 8.833 0 0115.5 14c-2.538 0-4.923-.988-6.717-2.782S6 7.038 6 4.5c0-1.077.188-2.111.57-3.135z" />
+      </svg>
+      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true">
+        <path d="M9.5 14.993c-2.477 0-4.493-2.015-4.493-4.493S7.022 6.007 9.5 6.007s4.493 2.015 4.493 4.493-2.015 4.493-4.493 4.493zm0-7.986c-1.926 0-3.493 1.567-3.493 3.493s1.567 3.493 3.493 3.493 3.493-1.567 3.493-3.493S11.426 7.007 9.5 7.007zM9.5 5a.5.5 0 01-.5-.5v-3a.5.5 0 011 0v3a.5.5 0 01-.5.5zM9.5 20a.5.5 0 01-.5-.5v-3a.5.5 0 011 0v3a.5.5 0 01-.5.5zM3.5 11h-3a.5.5 0 010-1h3a.5.5 0 010 1zM18.5 11h-3a.5.5 0 010-1h3a.5.5 0 010 1zM4.5 6a.502.502 0 01-.354-.146l-2-2a.5.5 0 01.707-.707l2 2A.5.5 0 014.499 6zM2.5 18a.5.5 0 01-.354-.853l2-2a.5.5 0 01.707.707l-2 2a.498.498 0 01-.354.146zM16.5 18a.502.502 0 01-.354-.146l-2-2a.5.5 0 01.707-.707l2 2a.5.5 0 01-.354.853zM14.5 6a.5.5 0 01-.354-.853l2-2a.5.5 0 01.707.707l-2 2a.498.498 0 01-.354.146z" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')
+  const label = document.querySelector<HTMLElement>('[data-theme-label]')
+
+  function sync() {
+    const dark = root.classList.contains('dark-mode')
+    button?.setAttribute('aria-pressed', String(dark))
+    if (label) label.textContent = dark ? 'switch to light mode' : 'switch to dark mode'
+  }
+
+  button?.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark-mode')
+    try {
+      localStorage.setItem('darkMode', JSON.stringify(dark))
+    } catch {}
+    sync()
+  })
+
+  sync()
+</script>
+
+<style>
+  .header {
+    position: static;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 100%;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  nav {
+    font-weight: 800;
+    line-height: 1.5;
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .arrow {
+    fill: currentColor;
+    margin-left: -1.25rem;
+    margin-right: var(--space-1);
+  }
+
+  .theme-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-start;
+    height: 2.5rem;
+    width: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-background-opposite);
+    color: var(--color-text-opposite);
+    cursor: pointer;
+  }
+
+  .theme-toggle svg {
+    fill: currentColor;
+  }
+
+  .icon-sun,
+  :global(.dark-mode) .icon-moon {
+    display: none;
+  }
+
+  :global(.dark-mode) .icon-sun {
+    display: block;
+  }
+
+  @media (min-width: 56em) {
+    .header {
+      position: sticky;
+      height: 100vh;
+    }
+
+    .column {
+      flex-direction: column;
+      align-items: flex-end;
+      padding: var(--space-3);
+    }
+
+    nav {
+      width: 100%;
+      padding: var(--space-5) 0;
+    }
+  }
+</style>

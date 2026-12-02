@@ -1,9 +1,18 @@
-node_modules
-.cache/
-public/
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+
+# environment variables (only needed for the one-off Contentful migration)
+.env
+.env.*
+
+# macOS
 .DS_Store
-yarn*
-*.log
-contentful-import-error-log*
-.env*
-.contentful.json

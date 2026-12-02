@@ -1,0 +1,50 @@
+---
+import type { Post } from '../lib/content'
+
+interface Props {
+  previous?: Post
+  next?: Post
+}
+
+const { previous, next } = Astro.props
+---
+
+<hr />
+<nav aria-label="Pagination Navigation">
+  <ul class="bare-list">
+    {
+      previous && (
+        <li>
+          <a href={`/${previous.id}/`}>
+            <span aria-hidden="true">&#8592;&nbsp;</span>Prev Post
+          </a>
+        </li>
+      )
+    }
+    {
+      next && (
+        <li class="next">
+          <a href={`/${next.id}/`}>
+            Next Post<span aria-hidden="true">&nbsp;&#8594;</span>
+          </a>
+        </li>
+      )
+    }
+  </ul>
+</nav>
+
+<style>
+  nav {
+    margin-bottom: var(--space-4);
+  }
+
+  ul {
+    display: flex;
+    padding-top: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .next {
+    margin-left: auto;
+  }
+</style>

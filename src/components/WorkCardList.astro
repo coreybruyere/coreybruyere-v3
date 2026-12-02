@@ -1,0 +1,86 @@
+---
+// Horizontal scroller of work cards (v3 WorkCardList.jsx).
+---
+
+<div class="wrap">
+  <div class="scroll" id="js-work-scroll">
+    <span class="fade fade-start" aria-hidden="true"></span>
+    <ul class="bare-list list">
+      <slot />
+      <li class="blank" aria-hidden="true">&nbsp;</li>
+    </ul>
+    <span class="fade fade-end" aria-hidden="true"></span>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-show-more]').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest<HTMLElement>('[data-work-card]')
+      if (!card) return
+      const expanded = card.toggleAttribute('data-expanded')
+      button.setAttribute('aria-expanded', String(expanded))
+      button.textContent = expanded ? 'Collapse' : 'Show More'
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })
+    })
+  })
+</script>
+
+<style>
+  .wrap {
+    position: relative;
+    z-index: 101;
+    padding: 0.125rem 0;
+  }
+
+  .scroll {
+    overflow-x: auto;
+    padding-top: var(--space-4);
+  }
+
+  .list {
+    display: flex;
+    align-items: flex-start;
+    padding-left: var(--space-3);
+  }
+
+  .blank {
+    margin-left: var(--space-4);
+  }
+
+  .fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2rem;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .fade-start {
+    left: 0;
+    background: linear-gradient(to left, transparent, var(--color-background));
+  }
+
+  .fade-end {
+    right: 0;
+    background: linear-gradient(to right, transparent, var(--color-background));
+  }
+
+  @media (min-width: 42em) {
+    .wrap {
+      margin-left: -9.5rem;
+      padding-left: var(--space-2);
+    }
+
+    .list {
+      padding-left: 9.5rem;
+    }
+  }
+
+  @media (min-width: 56em) {
+    .wrap {
+      padding-left: 0;
+    }
+  }
+</style>

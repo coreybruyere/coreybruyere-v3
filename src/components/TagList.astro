@@ -1,0 +1,42 @@
+---
+import { getEntries, type CollectionEntry } from 'astro:content'
+
+interface Props {
+  tags: CollectionEntry<'posts'>['data']['tags']
+}
+
+const tags = await getEntries(Astro.props.tags)
+---
+
+{
+  tags.length > 0 && (
+    <div class="tags">
+      <b id="tag-list-heading">Tags:</b>
+      <ul class="bare-list" aria-labelledby="tag-list-heading">
+        {tags.map(tag => (
+          <li>
+            <a href={`/tag/${tag.id}/`}>{tag.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  .tags {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--space-4);
+  }
+
+  b {
+    margin-right: var(--space-3);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

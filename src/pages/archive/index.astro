@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets'
+import Layout from '../../layouts/Layout.astro'
+import PageTitleSection from '../../components/PageTitleSection.astro'
+import v3 from '../../assets/archive/v3.png'
+import v2 from '../../assets/archive/v2.png'
+import v1 from '../../assets/archive/v1.png'
+
+const versions = [
+  {
+    name: 'v3',
+    years: '2020–2026',
+    stack: 'Gatsby, Contentful, Netlify',
+    image: v3,
+    href: '/archive/v3/',
+    note: 'A frozen, fully working copy of the site as it was.',
+  },
+  { name: 'v2', years: '', stack: '', image: v2, note: 'Screenshot only.' },
+  { name: 'v1', years: '', stack: '', image: v1, note: 'Screenshot only.' },
+]
+---
+
+<Layout title="Previous versions" description="Earlier versions of coreybruyere.com.">
+  <PageTitleSection id="archive" title="Previous versions">
+    <p>This site has been rebuilt a few times. Here's what came before.</p>
+  </PageTitleSection>
+
+  <section class="section">
+    <ol class="bare-list versions" reversed>
+      {
+        versions.map(v => (
+          <li class="card version">
+            {v.href ? (
+              <a href={v.href} class="shot" aria-label={`Open the archived ${v.name} site`}>
+                <Image src={v.image} alt={`Screenshot of coreybruyere.com ${v.name}`} widths={[640, 1280]} sizes="(min-width: 56em) 50vw, 100vw" />
+              </a>
+            ) : (
+              <div class="shot">
+                <Image src={v.image} alt={`Screenshot of coreybruyere.com ${v.name}`} widths={[640, 1280]} sizes="(min-width: 56em) 50vw, 100vw" />
+              </div>
+            )}
+            <div class="details">
+              <h2>{v.name}</h2>
+              {(v.years || v.stack) && <p class="meta">{[v.years, v.stack].filter(Boolean).join(' · ')}</p>}
+              <p>{v.note}</p>
+              {v.href && <a class="button" href={v.href}>Visit v3 →</a>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Layout>
+
+<style>
+  .versions {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .version {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  .shot {
+    display: block;
+    overflow: hidden;
+    border-radius: 0.125rem;
+    box-shadow: 0 3px 12px 0 var(--color-shadow-dark-25);
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .meta {
+    font-style: italic;
+    color: var(--color-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  @media (min-width: 56em) {
+    .version {
+      grid-template-columns: 3fr 2fr;
+      align-items: center;
+    }
+  }
+</style>

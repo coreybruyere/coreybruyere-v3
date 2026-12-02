@@ -1,0 +1,102 @@
+---
+// Port of v3 PageTitleSection.jsx: page header + body in an 8-column grid,
+// with an optional aside (the about photo on the home page).
+interface Props {
+  id: string
+  title: string
+  preTitle?: string
+  isArticle?: boolean
+  isEmphasized?: boolean
+}
+
+const { id, title, preTitle, isArticle = false, isEmphasized = false } = Astro.props
+const hasAside = Astro.slots.has('aside')
+const Tag = isArticle ? 'article' : 'div'
+---
+
+<section id={id.replace(/ /g, '-')} class="section">
+  <Tag class:list={['grid-8', 'inner']}>
+    <div class:list={['main', { 'has-aside': hasAside, 'has-pretitle': !!preTitle }]}>
+      <header>
+        {preTitle && <p class="pre-title" aria-hidden="true">{preTitle}</p>}
+        <h1 class="title">{title}</h1>
+      </header>
+      {Astro.slots.has('default') && (
+        <div class:list={{ emphasized: isEmphasized }}>
+          <slot />
+        </div>
+      )}
+    </div>
+    {
+      hasAside && (
+        <div class="aside">
+          <slot name="aside" />
+        </div>
+      )
+    }
+  </Tag>
+</section>
+
+<style>
+  .inner {
+    grid-column: 1 / span 8;
+  }
+
+  .main {
+    grid-column: 1 / span 8;
+    min-width: 0;
+  }
+
+  header {
+    line-height: 1.35;
+  }
+
+  .pre-title {
+    font-size: var(--font-5);
+    margin-bottom: calc(var(--space-3) * -1);
+  }
+
+  .title {
+    font-size: max(var(--font-5), min(var(--font-3) + 3vw, var(--font-7)));
+    margin-bottom: var(--space-4);
+  }
+
+  .emphasized {
+    font-size: var(--font-4);
+  }
+
+  .aside {
+    grid-column: 1 / span 8;
+    display: grid;
+  }
+
+  @media (min-width: 42em) {
+    .main {
+      grid-column: 1 / span 6;
+    }
+
+    .main.has-aside {
+      grid-column: 1 / span 5;
+    }
+
+    .aside {
+      grid-column: 6 / span 3;
+      padding: var(--space-4) 0 var(--space-4) var(--space-4);
+      margin-right: calc(var(--space-4) * -1);
+    }
+  }
+
+  @media (min-width: 56em) {
+    header {
+      padding-top: var(--space-4);
+    }
+
+    .has-pretitle header {
+      padding-top: var(--space-5);
+    }
+
+    .aside {
+      margin-right: calc(var(--space-3) * -1);
+    }
+  }
+</style>

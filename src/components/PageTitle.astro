@@ -1,0 +1,24 @@
+---
+interface Props {
+  small?: boolean
+}
+const { small = false } = Astro.props
+---
+
+<h1 class:list={['title', { small }]}><slot /></h1>
+
+<style>
+  .title {
+    font-size: 3em;
+    font-weight: 600;
+    text-transform: capitalize;
+    text-align: center;
+    margin: 0 0 3rem;
+    line-height: 1.2;
+  }
+
+  .small {
+    font-size: 2em;
+    margin: 1rem 0 4rem;
+  }
+</style>

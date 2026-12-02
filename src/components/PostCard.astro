@@ -1,0 +1,78 @@
+---
+import type { Post } from '../lib/content'
+import { excerpt, formatDate, isoDate } from '../lib/content'
+
+interface Props {
+  post: Post
+  excerptLength?: number
+}
+
+const { post, excerptLength = 180 } = Astro.props
+const { title, publishDate } = post.data
+---
+
+<li class="card card--hoverable post">
+  <article>
+    <header>
+      <time datetime={isoDate(publishDate)}>{formatDate(publishDate)}</time>
+      <a href={`/${post.id}/`}>
+        <h2>{title}</h2>
+      </a>
+    </header>
+    <p class="excerpt">{excerpt(post.body, excerptLength)}</p>
+  </article>
+</li>
+
+<style>
+  .post {
+    width: 100%;
+    list-style-type: none;
+  }
+
+  time {
+    display: block;
+    font-style: oblique;
+    font-size: smaller;
+    color: var(--color-primary);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* Whole card is clickable */
+  a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  a:hover h2,
+  a:active h2 {
+    text-decoration: underline;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  h2::after {
+    content: '(unread)';
+    display: inline-block;
+    margin-left: var(--space-2);
+    color: var(--color-primary);
+    font-style: italic;
+    font-size: small;
+    vertical-align: middle;
+  }
+
+  /* Browsers only allow color changes for :visited, so hide the label by matching the card. */
+  a:visited h2::after {
+    color: var(--color-card);
+  }
+
+  .excerpt {
+    margin: var(--space-2) 0;
+  }
+</style>

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "development",
+    "title": "Development"
+  },
+  {
+    "id": "musings",
+    "title": "Musings"
+  },
+  {
+    "id": "shopify",
+    "title": "Shopify"
+  },
+  {
+    "id": "wordpress",
+    "title": "Wordpress"
+  },
+  {
+    "id": "ecommerce",
+    "title": "Ecommerce"
+  },
+  {
+    "id": "performance",
+    "title": "Performance"
+  },
+  {
+    "id": "css",
+    "title": "CSS"
+  }
+]
