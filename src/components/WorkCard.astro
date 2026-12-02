@@ -71,13 +71,26 @@ const { Content } = await render(work)
   }
 
   /* Two-line clamp with a fade, like v3's ShowMore */
+  /* Collapsed: every card shows exactly two lines so the row stays aligned. */
   .clamp {
+    --clamp-lines: 2;
     position: relative;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: var(--clamp-lines);
     -webkit-box-orient: vertical;
     overflow: hidden;
+    max-height: calc(var(--clamp-lines) * 1.5em);
+    line-height: 1.5;
     margin-bottom: var(--space-2);
+  }
+
+  /* Run multiple paragraphs together while collapsed; line-clamp only clamps inline text. */
+  .clamp :global(p) {
+    display: inline;
+  }
+
+  .clamp :global(p + p)::before {
+    content: ' ';
   }
 
   .clamp::after {
@@ -93,6 +106,15 @@ const { Content } = await render(work)
   [data-expanded] .clamp {
     display: block;
     -webkit-line-clamp: unset;
+    max-height: none;
+  }
+
+  [data-expanded] .clamp :global(p) {
+    display: block;
+  }
+
+  [data-expanded] .clamp :global(p + p)::before {
+    content: none;
   }
 
   [data-expanded] .clamp::after {
