@@ -21,7 +21,6 @@
       const expanded = card.toggleAttribute('data-expanded')
       button.setAttribute('aria-expanded', String(expanded))
       button.textContent = expanded ? 'Collapse' : 'Show More'
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })
     })
   })
 </script>
